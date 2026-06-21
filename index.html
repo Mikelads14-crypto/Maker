@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Michael Nwaogu | Professional Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            coral: { bg: '#fff7ed', text: '#7c2d12', primary: '#f97316' },
+            sea: { bg: '#f0f9ff', text: '#075985', primary: '#0ea5e9' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes rainbow-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .animate-rainbow { background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000); background-size: 400% 400%; background-clip: text; -webkit-background-clip: text; color: transparent; animation: rainbow-shift 5s ease infinite; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-in { animation: fade-in 1s ease-out forwards; }
+    
+    /* Theme overrides */
+    body.theme-coral { background-color: #fff7ed; color: #7c2d12; }
+    body.theme-sea { background-color: #f0f9ff; color: #075985; }
+    body.theme-midnight { background-color: #0f172a; color: #f1f5f9; }
+
+    /* Nav active styling */
+    .nav-link.active {
+      color: #4f46e5;
+      text-decoration-color: #4f46e5;
+      font-weight: 600;
+    }
+    body.theme-midnight .nav-link.active { color: #818cf8; text-decoration-color: #818cf8; }
+    body.theme-coral .nav-link.active { color: #f97316; text-decoration-color: #f97316; }
+    body.theme-sea .nav-link.active { color: #0ea5e9; text-decoration-color: #0ea5e9; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans transition-colors duration-500">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 bg-white/30 dark:bg-slate-900/30 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <span class="text-2xl md:text-3xl font-bold animate-rainbow tracking-tighter">Nwaogu Michael.</span>
+      
+      <div class="flex items-center gap-6">
+        <!-- Navigation links -->
+        <ul class="hidden md:flex gap-4 text-sm font-medium">
+          <li><a href="#home" class="nav-link underline underline-offset-4 decoration-2 transition-all active">Home</a></li>
+          <li><a href="#skills" class="nav-link underline underline-offset-4 decoration-2 transition-all">Skills</a></li>
+          <li><a href="#gal" class="nav-link underline underline-offset-4 decoration-2 transition-all">Gallery</a></li>
+          <li><a href="#Projects" class="nav-link underline underline-offset-4 decoration-2 transition-all">Projects</a></li>
+        </ul>
+
+        <!-- Theme Switcher -->
+        <select id="theme-select" class="bg-white/70 dark:bg-slate-900/70 backdrop-blur border border-slate-200 dark:border-slate-800 rounded-full px-4 py-2 text-sm outline-none cursor-pointer focus:ring-2 focus:ring-indigo-500">
+          <option value="light">Light</option>
+          <option value="midnight">Midnight</option>
+          <option value="coral">Coral</option>
+          <option value="sea">Sea Blue</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Quick Nav -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 md:hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-lg border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-full">
+    <ul class="flex gap-4 text-xs font-semibold">
+      <li><a href="#home" class="nav-link underline underline-offset-4 active">Home</a></li>
+      <li><a href="#skills" class="nav-link underline underline-offset-4">Skills</a></li>
+      <li><a href="#gal" class="nav-link underline underline-offset-4">Gallery</a></li>
+      <li><a href="#Projects" class="nav-link underline underline-offset-4">Projects</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="pt-32 pb-20 max-w-6xl mx-auto px-6">
+    <!-- Hero Section -->
+    <section id="home" class="min-h-[50vh] flex flex-col justify-center items-start animate-in">
+      <span class="text-indigo-600 dark:text-indigo-400 font-semibold mb-4 tracking-wide text-sm uppercase flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span> Available for work
+      </span>
+      
+      <h1 class="text-5xl md:text-8xl font-bold mb-6 leading-tight tracking-tight">Digital craft <br /> for <span class="animate-rainbow font-black">visionaries.</span></h1>
+      <p class="text-xl opacity-80 mb-10 max-w-xl">I transform complex ideas into fluid, high-performance web experiences.</p>
+      
+      <div class="flex flex-wrap gap-4">
+        <a href="#contact" class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-8 py-4 rounded-2xl hover:opacity-90 transition-all shadow-lg font-medium text-center">Start a Project</a>
+        <button onclick="openCvModal()" class="border border-slate-300 dark:border-slate-700 px-8 py-4 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium">Download CV</button>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gal" class="py-16 border-t border-slate-200/50 dark:border-slate-800/50">
+      <div class="grid md:grid-cols-3 gap-6 items-center">
+        <div class="overflow-hidden rounded-2xl shadow-md group h-64 aspect-square">
+          <img src="Snapchat-281562427.jpg" alt="Gallery Photo" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+        </div>
+        <div id="red-code" class="md:col-span-2 p-8 bg-indigo-50 dark:bg-slate-900/40 rounded-2xl border border-indigo-100/50 dark:border-slate-800">
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-2">Ready to inspire, create, and bring imaginations to life.</h2>
+          <p class="opacity-70">Pushing the boundaries of visual layouts and interaction design.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Experience Grid -->
+    <div class="grid md:grid-cols-2 gap-16 py-16 border-t border-slate-200/50 dark:border-slate-800/50">
+      <section id="skills">
+        <h2 class="text-3xl font-bold mb-8 tracking-tight">Tech Stack</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm font-semibold transition-all hover:border-indigo-500">HTML</div>
+          <div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm font-semibold transition-all hover:border-indigo-500">CSS</div>
+          <div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm font-semibold transition-all hover:border-indigo-500">Basic JavaScript</div>
+          <div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm font-semibold transition-all hover:border-indigo-500">Tailwind CSS</div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-3xl font-bold mb-8 tracking-tight">Experience</h2>
+        <div class="space-y-8">
+          <div class="border-l-4 border-indigo-500 pl-6 relative">
+            <h4 class="font-bold text-xl">HTML and CSS Developer</h4>
+            <p class="text-indigo-600 dark:text-indigo-400 font-medium">Hype Solutions</p>
+            <p class="text-sm opacity-70 mt-1">Building modular interface patterns and maintaining client design systems.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Integrated Projects Showcase -->
+    <section id="Projects" class="py-16 border-t border-slate-200/50 dark:border-slate-800/50">
+      <h2 class="text-3xl font-bold mb-8 tracking-tight">Projects & Ecosystem</h2>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Hype Practice App (Linked directly to pro.html) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1 duration-300">
+          <div class="relative h-48 bg-slate-100">
+            <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=600&q=80" alt="Hype Practice App" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6 space-y-3">
+            <span class="text-xs font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-wider">Flagship Application</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100">Hype Practice App</h3>
+            <p class="text-sm opacity-70 leading-relaxed">
+              A comprehensive educational platform featuring rich-text question injection, instant mathematical equation rendering, custom decimal marking scales, and fully integrated anti-cheat proctor screens.
+            </p>
+            <div class="pt-4">
+              <a href="pro.html" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-6 py-3 rounded-xl transition-all shadow">
+                Launch Live App Demo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bible App Study (Coming Soon) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1 duration-300">
+          <div class="relative h-48 bg-slate-100 filter grayscale opacity-90">
+            <img src="https://images.unsplash.com/photo-1504052434569-7c9300e092db?auto=format&fit=crop&w=600&q=80" alt="Bible App Study" class="w-full h-full object-cover">
+            <span class="absolute top-4 right-4 bg-amber-400 text-slate-950 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase">Coming Soon</span>
+          </div>
+          <div class="p-6 space-y-3">
+            <span class="text-xs font-bold text-amber-600 dark:text-amber-500 uppercase tracking-wider">Interactive Study</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100">Bible Study Hub</h3>
+            <p class="text-sm opacity-70 leading-relaxed">
+              An elegant analytical workspace designed to cross-reference scripture indices seamlessly, customize highlights, track historical chronologies, and catalog active personal search insights.
+            </p>
+          </div>
+        </div>
+
+        <!-- Scientific Calculator (Coming Soon) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-lg transition-transform hover:-translate-y-1 duration-300">
+          <div class="relative h-48 bg-slate-100 filter grayscale opacity-90">
+            <img src="https://images.unsplash.com/photo-1587145820266-a5951ee6f620?auto=format&fit=crop&w=600&q=80" alt="Scientific Calculator" class="w-full h-full object-cover">
+            <span class="absolute top-4 right-4 bg-amber-400 text-slate-950 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase">Coming Soon</span>
+          </div>
+          <div class="p-6 space-y-3">
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-500 uppercase tracking-wider">Mathematics Tool</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100">Scientific Calculator</h3>
+            <p class="text-sm opacity-70 leading-relaxed">
+              A responsive, client-side engineering calculator configured with matrix operators, algebraic fraction conversions, precise decimal settings, and custom graphing visualizations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="my-20 bg-slate-900 text-white rounded-[2rem] p-8 md:p-16 text-center shadow-2xl">
+      <h3 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Let's talk.</h3>
+      <p class="text-slate-400 mb-10 max-w-md mx-auto">Ready to build something extraordinary? Drop me a message.</p>
+      
+      <form action="https://formsubmit.co/mikelads14@gmail.com" method="POST" class="max-w-lg mx-auto grid gap-4 text-left">
+        <!-- Next Redirect Target (Optional: returns back to portfolio index) -->
+        <input type="hidden" name="_next" value="https://formsubmit.co/thanks">
+        <input type="hidden" name="_subject" value="New Contact Inquiry from Michael Nwaogu's Portfolio">
+        
+        <input type="text" name="name" placeholder="Your name" class="bg-slate-800 border border-slate-700 rounded-xl p-4 w-full outline-none focus:border-indigo-500 transition-all text-white" required>
+        <input type="email" name="email" placeholder="Your email" class="bg-slate-800 border border-slate-700 rounded-xl p-4 w-full outline-none focus:border-indigo-500 transition-all text-white" required>
+        <textarea name="message" placeholder="Message" class="bg-slate-800 border border-slate-700 rounded-xl p-4 w-full h-32 outline-none focus:border-indigo-500 transition-all text-white resize-none" required></textarea>
+        
+        <button type="submit" class="bg-indigo-600 px-8 py-4 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-900/50 text-center">
+          Send Message
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Interactive CV Download Trigger Modal -->
+  <div id="cv-modal" class="fixed inset-0 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-50">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-8 shadow-2xl border border-slate-200 dark:border-slate-800 mx-4">
+      <div class="flex justify-between items-center pb-4 border-b dark:border-slate-800 mb-4">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Get Michael's Professional CV</h3>
+        <button onclick="closeCvModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
+        Enter your details to instantly receive Michael's latest CV. A notification will also be sent to Michael to keep him updated on your download!
+      </p>
+      
+      <form id="cv-form" class="space-y-4">
+        <div>
+          <label class="block text-[10px] font-bold text-slate-405 dark:text-slate-500 uppercase mb-1">Your Full Name</label>
+          <input type="text" id="cv-name" required placeholder="Jane Doe" class="w-full bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-405 dark:text-slate-500 uppercase mb-1">Your Email Address</label>
+          <input type="email" id="cv-email" required placeholder="jane@example.com" class="w-full bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:text-white">
+        </div>
+        
+        <button type="submit" id="cv-submit-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3.5 px-4 rounded-xl shadow-lg transition-all">
+          Authorize Delivery & Download CV
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="mt-12 text-center text-xs text-slate-400 max-w-7xl mx-auto px-6 border-t dark:border-slate-800 pt-6 mb-8">
+    <p>Powered by Nwaogu Michael. All rights reserved.</p>
+    <p class="mt-1">All forms are integrated directly with email gateway relays.</p>
+  </footer>
+
+  <script>
+    // Theme Switcher Logic
+    const themeSelect = document.getElementById('theme-select');
+    themeSelect.addEventListener('change', (e) => {
+      const theme = e.target.value;
+      document.body.className = 'bg-slate-50 text-slate-800 font-sans transition-colors duration-500'; // Reset structural baseline
+      if (theme !== 'light') document.body.classList.add(`theme-${theme}`);
+      if (theme === 'midnight') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+    });
+
+    // CV Download Trigger Logic
+    function openCvModal() {
+      document.getElementById('cv-modal').classList.remove('hidden');
+      document.getElementById('cv-modal').classList.add('flex');
+    }
+
+    function closeCvModal() {
+      document.getElementById('cv-modal').classList.add('hidden');
+      document.getElementById('cv-modal').classList.remove('flex');
+    }
+
+    document.getElementById('cv-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('cv-submit-btn');
+      const nameVal = document.getElementById('cv-name').value;
+      const emailVal = document.getElementById('cv-email').value;
+
+      submitBtn.innerText = 'Transmitting...';
+      submitBtn.disabled = true;
+
+      // Construct a payload and send via fetch to FormSubmit
+      const formData = new FormData();
+      formData.append('name', nameVal);
+      formData.append('email', emailVal);
+      formData.append('_subject', `${nameVal} downloaded your CV!`);
+      formData.append('message', `Hello Michael,\n\n${nameVal} (${emailVal}) just requested and downloaded your CV from your online portfolio.`);
+
+      fetch('https://formsubmit.co/ajax/mikelads14@gmail.com', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => {
+        // Trigger simulated file download immediately for client
+        const mockLink = document.createElement('a');
+        mockLink.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('Michael Nwaogu Professional Curriculum Vitae Template.');
+        mockLink.download = 'Michael_Nwaogu_CV.txt';
+        document.body.appendChild(mockLink);
+        mockLink.click();
+        document.body.removeChild(mockLink);
+
+        submitBtn.innerText = 'CV Downloaded Successfully!';
+        setTimeout(() => {
+          closeCvModal();
+          // Reset form
+          document.getElementById('cv-form').reset();
+          submitBtn.innerText = 'Authorize Delivery & Download CV';
+          submitBtn.disabled = false;
+        }, 1500);
+      })
+      .catch(error => {
+        console.error('Submission failed', error);
+        submitBtn.innerText = 'Network error. Try again.';
+        submitBtn.disabled = false;
+      });
+    });
+
+    // Navbar scroll interaction & Active link highlights
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.classList.add('shadow-md', 'bg-white/80', 'dark:bg-slate-900/80');
+        nav.classList.remove('bg-white/30', 'dark:bg-slate-900/30');
+      } else {
+        nav.classList.remove('shadow-md', 'bg-white/80', 'dark:bg-slate-900/80');
+        nav.classList.add('bg-white/30', 'dark:bg-slate-900/30');
+      }
+
+      // Track active section element
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 160) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').includes(current)) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
